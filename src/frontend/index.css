@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================
+   FONTS
+   ========================================================= */
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans-Variable.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* =========================================================
+   DESIGN TOKENS — Premium Shoe Store
+   Palette: Deep charcoal + warm gold accent + soft ivory
+   ========================================================= */
+@layer base {
+  :root {
+    --radius: 0.625rem;
+
+    /* Core surfaces */
+    --background: 0.98 0.004 95;        /* warm ivory */
+    --foreground: 0.14 0.009 285;       /* deep charcoal — slightly richer */
+
+    --card: 1 0 0;                       /* pure white card */
+    --card-foreground: 0.14 0.009 285;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.14 0.009 285;
+
+    /* Primary: deep charcoal/near-black */
+    --primary: 0.14 0.009 285;
+    --primary-foreground: 0.98 0.004 95;
+
+    /* Secondary: warm light beige */
+    --secondary: 0.95 0.01 90;
+    --secondary-foreground: 0.14 0.009 285;
+
+    /* Muted: soft grey */
+    --muted: 0.94 0.006 95;
+    --muted-foreground: 0.50 0.012 285;
+
+    /* Accent: rich warm gold — the hero moment */
+    --accent: 0.72 0.16 55;
+    --accent-foreground: 0.10 0 0;
+
+    /* Destructive */
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    /* Borders — slightly warmer, less grey */
+    --border: 0.89 0.008 85;
+    --input: 0.89 0.008 85;
+    --ring: 0.72 0.16 55;
+
+    /* Charts */
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+
+    /* Sidebar */
+    --sidebar: 0.98 0.004 95;
+    --sidebar-foreground: 0.14 0.009 285;
+    --sidebar-primary: 0.14 0.009 285;
+    --sidebar-primary-foreground: 0.98 0.004 95;
+    --sidebar-accent: 0.95 0.01 90;
+    --sidebar-accent-foreground: 0.14 0.009 285;
+    --sidebar-border: 0.89 0.008 85;
+    --sidebar-ring: 0.72 0.16 55;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+    font-feature-settings: "kern" 1;
+  }
+}
+
+/* =========================================================
+   UTILITIES
+   ========================================================= */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Smooth card interaction */
+  .card-interactive {
+    transition: transform 0.3s cubic-bezier(0.34, 1.2, 0.64, 1),
+                box-shadow 0.3s ease;
+  }
+
+  .whatsapp-btn {
+    background: oklch(0.72 0.185 143);
+    color: white;
+  }
+
+  .whatsapp-btn:hover {
+    background: oklch(0.65 0.185 143);
+  }
+
+  .sticky-header {
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+  }
+
+  /* Hero text rendering */
+  .hero-text {
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(0.72 0.16 55 / 0.35);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.72 0.16 55 / 0.6);
+}
+
+/* =========================================================
+   HEADER — premium glassy look when scrolled
+   ========================================================= */
+.header-glass {
+  background: oklch(1 0 0 / 0.88);
+  border-bottom: 1px solid oklch(0.89 0.008 85 / 0.6);
+}
+
+.header-transparent {
+  background: oklch(1 0 0 / 0.75);
+}
+
+/* =========================================================
+   LINK UNDERLINE ANIMATION
+   ========================================================= */
+.link-hover-underline {
+  position: relative;
+}
+.link-hover-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: oklch(0.72 0.16 55);
+  border-radius: 1px;
+  transition: width 0.25s ease;
+}
+.link-hover-underline:hover::after {
+  width: 100%;
+}
+
+/* =========================================================
+   FOCUS RING — gold accent
+   ========================================================= */
+:focus-visible {
+  outline: 2px solid oklch(0.72 0.16 55);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
