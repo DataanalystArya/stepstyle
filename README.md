@@ -47,49 +47,49 @@ frontend/
 
 ```
 
----
-
 ## ⚙️ Installation
 
 Clone the repository:
 
-
+```
 
 git clone [https://github.com/your-username/your-repo-name.git](https://github.com/DataanalystArya/stepstyle.git)
-
 ```
+
 
 Go to project folder:
 
-```
 
+```
 cd frontend
 
 ```
 
 Install dependencies:
 
-```
 
+```
 pnpm install
-
 ```
+
 
 Run locally:
 
-```
 
+```
 pnpm run dev
-
 ```
+
 
 Build for production:
 
+
+```
+pnpm run build
 ```
 
-pnpm run build
 
-## 🌍 Deployment (Vercel Settings)
+##  Deployment (Vercel Settings)
 
 - Root Directory: `frontend`
 - Build Command: `pnpm install && pnpm run build`
@@ -97,7 +97,7 @@ pnpm run build
 
 ---
 
-## 👩‍💻 Author
+##  Author
 
 Arya verma  
 Portfolio Project – 2026
